@@ -956,6 +956,119 @@ button {
   margin: var(--space-10) 0 0;
 }
 
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: var(--space-16);
+}
+
+.settings-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: oklch(0% 0 0 / 0.5);
+  cursor: pointer;
+}
+
+.settings-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-20);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-paper-2);
+  box-shadow: 0 28px 80px oklch(0% 0 0 / 0.42);
+  animation: dropdownIn 180ms var(--ease-out) both;
+}
+
+.settings-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.settings-head h2 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.settings-field {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.settings-field label {
+  color: var(--color-faint);
+  font: 700 var(--text-xs) / 1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.settings-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 14px;
+  color: var(--color-ink);
+  background: var(--color-panel);
+  outline: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.settings-field input:focus {
+  border-color: var(--color-accent-rule);
+  background: var(--color-panel-strong);
+}
+
+.settings-field input::placeholder {
+  color: var(--color-faint);
+}
+
+.settings-hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.settings-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--color-rule);
+  border-radius: 14px;
+  color: var(--color-muted);
+  background: var(--color-panel);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.settings-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-faint);
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
 .spin {
   animation: spin 800ms linear infinite;
 }

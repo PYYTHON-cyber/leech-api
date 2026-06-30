@@ -225,3 +225,24 @@ TOR_NEWNYM_DELAY = 10            # seconds between circuit renewals (Tor's rate 
 # Option B: free public proxy lists -- run `python -m worker.proxy_sources` to
 # fetch + validate them into PROXY_FILE, then set PROXY_FILE above. Free proxies
 # die fast, so re-run it periodically.
+
+# ---- Launcher env overrides (start.bat) -------------------------------------
+# The .bat launcher exports LEECH_PROXY_* so the proxy choice takes effect
+# WITHOUT editing this file. Only applied when the var is present, so running
+# uvicorn directly keeps the literal settings above.
+import os as _os
+
+_proxy_mode = _os.environ.get("LEECH_PROXY_MODE")
+if _proxy_mode == "tor":
+    PROXY_TOR = True
+elif _proxy_mode == "none":
+    PROXY_TOR = False
+    PROXIES = []
+    PROXY_FILE = ""
+elif _proxy_mode == "file":
+    PROXY_TOR = False
+    PROXY_FILE = _os.environ.get("LEECH_PROXY_FILE") or "proxies.txt"
+
+_proxy_inline = _os.environ.get("LEECH_PROXY_INLINE")
+if _proxy_inline:
+    PROXIES = [*PROXIES, _proxy_inline]

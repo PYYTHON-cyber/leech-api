@@ -72,6 +72,19 @@ python -m worker.spike --harvest 5
 ```
 
 ## Run the app
+### Quickest start (Windows): the launcher
+Double-click **`start.bat`** in the `leech\` folder. It asks which proxy to use
+(**Tor**, a **free ProxyScrape list**, a **custom** proxy, or **none**), then starts
+the backend on `http://localhost:8000` and opens your browser. The launcher activates
+`.venv` automatically if present, and exports the proxy choice so you don't edit
+`config.py`. Build the frontend once first (`cd frontend && npm install && npm run build`).
+
+### Pointing the UI at another host
+Open the in-app **Settings** panel (gear in the sidebar) to set a **base URL** and
+**API key**, both optional. Leave them empty to use the local backend. Set the base
+URL to another machine running this same app to drive a remote leech; the API key is
+sent as an `Authorization: Bearer` header.
+
 ### Windows quick start
 PowerShell uses different commands than Command Prompt. If your prompt starts
 with `PS`, use the PowerShell commands below.

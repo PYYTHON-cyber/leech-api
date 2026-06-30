@@ -1,11 +1,12 @@
 import type { HealthResponse, ModelsResponse } from "./types";
+import { apiUrl, authHeaders } from "./lib/settings";
 
 export type ChatStreamEvent =
   | { type: "token"; token: string }
   | { type: "image"; image: { url: string; alt?: string; caption?: string } };
 
 export async function fetchModels(): Promise<ModelsResponse> {
-  const response = await fetch("/models");
+  const response = await fetch(apiUrl("/models"), { headers: authHeaders() });
   if (!response.ok) {
     throw new Error(`models request failed (${response.status})`);
   }
@@ -13,7 +14,7 @@ export async function fetchModels(): Promise<ModelsResponse> {
 }
 
 export async function fetchHealth(): Promise<HealthResponse> {
-  const response = await fetch("/health");
+  const response = await fetch(apiUrl("/health"), { headers: authHeaders() });
   if (!response.ok) {
     throw new Error(`health request failed (${response.status})`);
   }
@@ -24,9 +25,9 @@ export async function streamChat(
   payload: { message: string; model: string; sessionId: string },
   onEvent: (event: ChatStreamEvent) => void
 ): Promise<void> {
-  const response = await fetch("/chat", {
+  const response = await fetch(apiUrl("/chat"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeaders() },
     body: JSON.stringify(payload)
   });
 

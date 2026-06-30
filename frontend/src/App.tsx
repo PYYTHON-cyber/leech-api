@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Activity, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Send, SquarePen, Trash2 } from "lucide-react";
+import { Activity, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Send, Settings, SquarePen, Trash2 } from "lucide-react";
 import { fetchHealth, fetchModels, streamChat } from "./api";
 import type { ChatMessage, HealthResponse, ModelOption } from "./types";
 import { MessageList } from "./components/MessageList";
 import { ModelPicker } from "./components/ModelPicker";
 import { StatusPill } from "./components/StatusPill";
+import { SettingsModal } from "./components/SettingsModal";
 import { AnimatedAIInput } from "./components/ui/animated-ai-input";
+import { loadSettings } from "./lib/settings";
 
 const STORAGE_THREADS = "nyx.threads.react";
 const STORAGE_ACTIVE_THREAD = "nyx.activeThread.react";
@@ -101,6 +103,17 @@ function initialSidebarOpen() {
   return !window.matchMedia(SIDEBAR_BREAKPOINT).matches;
 }
 
+function describeConnection() {
+  const { baseUrl } = loadSettings();
+  const trimmed = baseUrl.trim();
+  if (!trimmed) return { remote: false, label: "local" };
+  try {
+    return { remote: true, label: new URL(trimmed).host || trimmed };
+  } catch {
+    return { remote: true, label: trimmed.replace(/^https?:\/\//, "") };
+  }
+}
+
 export function App() {
   const [threads, setThreads] = useState<ChatThread[]>(loadThreads);
   const [activeThreadId, setActiveThreadId] = useState(() => {
@@ -113,6 +126,8 @@ export function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(initialSidebarOpen);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [connection, setConnection] = useState(() => describeConnection());
   const pendingId = useRef<string | null>(null);
 
   const activeThread = threads.find((thread) => thread.id === activeThreadId) ?? threads[0];
@@ -340,6 +355,10 @@ export function App() {
           <p className="section-label">runtime</p>
           <StatusPill health={health} />
           <div className="meter-row">
+            <span>endpoint</span>
+            <code>{connection.remote ? connection.label : "local"}</code>
+          </div>
+          <div className="meter-row">
             <span>session</span>
             <code>{sessionId.slice(0, 8)}</code>
           </div>
@@ -355,6 +374,10 @@ export function App() {
         </div>
 
         <div className="panel-actions">
+          <button className="utility-button ghost" type="button" onClick={() => setSettingsOpen(true)}>
+            <Settings size={16} />
+            Settings
+          </button>
           <button className="utility-button ghost" type="button" onClick={() => setSidebarOpen(false)}>
             <PanelLeftClose size={16} />
             Collapse
@@ -404,6 +427,12 @@ export function App() {
           </p>
         </div>
       </main>
+
+      <SettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        onSaved={() => setConnection(describeConnection())}
+      />
     </div>
   );
 }
